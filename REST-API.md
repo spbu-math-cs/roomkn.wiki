@@ -18,7 +18,7 @@
 
 * ### GET /api/v0/rooms/{room_id}
   Ответы:
-  * 200 - Ok: в поле `room` полная информация о комнате с информацией о резервации за день [`FullRoomInfo`](#full-room-info)
+  * 200 - Ok: в поле `room` полная информация о комнате [`FullRoomInfo`](#full-room-info)
   * 404 - Not Found: Если комнаты с таким `room_id` нет
 
 * ### GET /api/v0/rooms/{room_id}/reservations
@@ -65,5 +65,15 @@
 # Data Structure
 
 * ## Short Room Info
+  * `id`=Integer
+  * `name`=String
 * ## Full Room Info
+  * `id`=Integer
+  * `name`=String
+  * `description`=String
 * ## Reservation
+  * `id`=Integer
+  * `user_id`=int
+  * `from`=Instant
+  * `until`=Instant
+  * `room_id`=Integer
