@@ -90,3 +90,10 @@
   * `from`=Instant
   * `until`=Instant
   * `room_id`=Integer
+* ## Short User Info
+  * `id`=Integer
+  * `username`=String
+* ## Full User Info
+  * `id`=Integer
+  * `username`=String
+  * `email`=String
