@@ -26,21 +26,37 @@
   * 200 - Ok: в поле `reservations` возварщается список резерваций для комнаты [`Reservation`](#reservation)
   * 404 - Not Found: Если комнаты с таким `room_id` нет
 
+
+
 ## /api/v0/reserve
 
-### POST /api/v0/reserve
+* ### POST /api/v0/reserve
+
+
 
 ## /api/v0/users
 
+
+
 ## /api/v0/groups
 
+
+
 ## /api/v0/login
+
+
 
 ## /api/v0/register
 
+
+
 ## /api/v0/login
 
+
+
 ## /api/v0/account
+
+
 
 # Data Structure
 
