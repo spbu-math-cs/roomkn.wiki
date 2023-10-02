@@ -43,6 +43,17 @@
 ## /api/v0/users
 
 
+* ### GET /api/v0/users
+
+  Возможные параметры запроса:
+
+  * `offset`=Integer (сколько пользователей из списка надо сбросить из начала)
+  * `limit`=Integer (максимальное кол-во возвращаемых пользователей)
+
+  Ответы:
+
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `users` возвращается список укороченной инфы о пользователях  [`ShortUserInfo`](#short-user-info)
+
 
 ## /api/v0/groups
 
