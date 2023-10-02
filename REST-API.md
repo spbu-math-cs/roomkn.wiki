@@ -73,19 +73,26 @@
 
 ## /api/v0/groups
 
-
+  * ### GET /api/v0/groups
+  * ### GET /api/v0/groups/{groud_id}
+  * ### POST /api/v0/groups
 
 ## /api/v0/login
 
-
+  * ### POST /api/v0/login
+  
 
 ## /api/v0/register
 
-
+  * ### POST /api/v0/register
 
 ## /api/v0/account
 
+  * ### GET /api/v0/account
 
+  * ### GET /api/v0/account/groups
+
+  * ### GET /api/v0/account/reservations
 
 # Data Structure
 
