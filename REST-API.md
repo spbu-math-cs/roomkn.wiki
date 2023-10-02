@@ -35,7 +35,7 @@
     В поле `reservation` объект [`Reservation`](#reservation)
 
   Ответ:
-    * [`201 Created`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201): Коллизий небыло, резервация была зарегистрирована
+    * [`201 Created`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201): Коллизий небыло, резервация была зарегистрирована, возвращается [`Reservation`](#reservation)
     * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Резервация не валидна, в body будет просто сообщение ошибки
     * [`409 Conflict`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409): Когда случилась коллизия с текущими резервациями 
 
