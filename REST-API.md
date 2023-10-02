@@ -19,10 +19,12 @@
 * ### GET /api/v0/rooms/{room_id}
   Ответы:
   * 200 - Ok: в поле `room` полная информация о комнате с информацией о резервации за день [`FullRoomInfo`](#full-room-info)
+  * 404 - Not Found: Если комнаты с таким `room_id` нет
 
 * ### GET /api/v0/rooms/{room_id}/reservations
   Ответы:
   * 200 - Ok: в поле `reservations` возварщается список резерваций для комнаты [`Reservation`](#reservation)
+  * 404 - Not Found: Если комнаты с таким `room_id` нет
 
 ## /api/v0/reserve
 
