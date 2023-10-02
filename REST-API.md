@@ -55,6 +55,12 @@
   * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `users` возвращается список укороченной инфы о пользователях  [`ShortUserInfo`](#short-user-info)
 
 
+* ### GET /api/v0/users/{user_id}
+  Ответы:
+
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `user` возвращается полная информация о пользователях  [`FullUserInfo`](#full-user-info)
+
+
 ## /api/v0/groups
 
 
