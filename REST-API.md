@@ -13,18 +13,18 @@
 
   Ответы:
 
-  * 200 - Ok: в поле `rooms` возвращается список укороченной инфы о комнатах  [`ShortRoomInfo`](#short-room-info)
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `rooms` возвращается список укороченной инфы о комнатах  [`ShortRoomInfo`](#short-room-info)
   
 
 * ### GET /api/v0/rooms/{room_id}
   Ответы:
-  * 200 - Ok: в поле `room` полная информация о комнате [`FullRoomInfo`](#full-room-info)
-  * 404 - Not Found: Если комнаты с таким `room_id` нет
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `room` полная информация о комнате [`FullRoomInfo`](#full-room-info)
+  * [`404 Not Found`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): Если комнаты с таким `room_id` нет
 
 * ### GET /api/v0/rooms/{room_id}/reservations
   Ответы:
-  * 200 - Ok: в поле `reservations` возварщается список резерваций для комнаты [`Reservation`](#reservation)
-  * 404 - Not Found: Если комнаты с таким `room_id` нет
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `reservations` возварщается список резерваций для комнаты [`Reservation`](#reservation)
+  * [`404 Not Found`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): Если комнаты с таким `room_id` нет
 
 
 
@@ -35,9 +35,9 @@
     В поле `reservation` объект [`Reservation`](#reservation)
 
   Ответ:
-    * 201 - Created: Коллизий небыло, резервация была зарегистрирована
-    * 400 - Bad Request: Резервация не валидна, в body будет просто сообщение ошибки
-    * 409 - Conflict: Когда случилась коллизия с текущими резервациями 
+    * [`201 Created`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201): Коллизий небыло, резервация была зарегистрирована
+    * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Резервация не валидна, в body будет просто сообщение ошибки
+    * [`409 Conflict`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409): Когда случилась коллизия с текущими резервациями 
 
 
 ## /api/v0/users
