@@ -31,7 +31,9 @@
 ## /api/v0/reserve
 
 * ### POST /api/v0/reserve
-
+  Тело: в поле `reservation` объект [`Reservation`](#reservation)
+  Ответ:
+    * 200 - Ok: Коллизий небыло, резервация была зарегестрирована
 
 
 ## /api/v0/users
