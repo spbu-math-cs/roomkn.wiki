@@ -59,7 +59,17 @@
   Ответы:
 
   * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `user` возвращается полная информация о пользователях  [`FullUserInfo`](#full-user-info)
+  * [`404 Not Found`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): пользователь не найден
 
+* ### POST /api/v0/users
+  Только в дебаг режиме
+  
+  Тело:
+    В поле `user` принмает [RegisterUserInfo](#register-user-info)
+  
+  Ответы:
+
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `user` возвращается полная информация о пользователях [`FullUserInfo`](#full-user-info)
 
 ## /api/v0/groups
 
@@ -97,5 +107,8 @@
   * `username`=String
 * ## Full User Info
   * `id`=Integer
+  * `username`=String
+  * `email`=String
+* ## Register User Info
   * `username`=String
   * `email`=String
