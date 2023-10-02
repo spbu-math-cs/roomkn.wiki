@@ -67,10 +67,6 @@
 
 
 
-## /api/v0/login
-
-
-
 ## /api/v0/account
 
 
