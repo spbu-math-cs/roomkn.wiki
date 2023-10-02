@@ -1,12 +1,28 @@
 # REST API
 
+По умолчанию все ответы отправляются в виде application/json, если не сказано иное.
+
 ## /api/v0/rooms
 
-### GET /api/v0/rooms
+* ### GET /api/v0/rooms
 
-### GET /api/v0/rooms/{room_id}
+  Возможные параметры запроса:
 
-### GET /api/v0/rooms/{room_id}/reservations
+  * `offset`=Integer (сколько комнат из списка надо сбросить из начала)
+  * `limit`=Integer (максимальное кол-во возвращаемых комнат)
+
+  Ответы:
+
+  * 200 - Ok: в поле `rooms` возвращается список укороченной инфы о комнатах  [`ShortRoomInfo`](#short-room-info)
+  
+
+* ### GET /api/v0/rooms/{room_id}
+  Ответы:
+  * 200 - Ok: в поле `room` полная информация о комнате с информацией о резервации за день [`FullRoomInfo`](#full-room-info)
+
+* ### GET /api/v0/rooms/{room_id}/reservations
+  Ответы:
+  * 200 - Ok: в поле `reservations` возварщается список резерваций для комнаты [`Reservation`](#reservation)
 
 ## /api/v0/reserve
 
@@ -23,3 +39,9 @@
 ## /api/v0/login
 
 ## /api/v0/account
+
+# Data Structure
+
+* ## Short Room Info
+* ## Full Room Info
+* ## Reservation
