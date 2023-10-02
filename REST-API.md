@@ -73,7 +73,7 @@
   * `description`=String
 * ## Reservation
   * `id`=Integer
-  * `user_id`=int
+  * `user_id`=Integer
   * `from`=Instant
   * `until`=Instant
   * `room_id`=Integer
