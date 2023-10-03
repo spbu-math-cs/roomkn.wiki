@@ -58,7 +58,7 @@
 * ### GET /api/v0/users/{user_id}
   Ответы:
 
-  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `user` возвращается полная информация о пользователях  [`FullUserInfo`](#full-user-info)
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `user` возвращается полная информация о пользователях  [`UserInfo`](#user-info)
   * [`404 Not Found`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): пользователь не найден
 
 * ### POST /api/v0/users
@@ -69,7 +69,7 @@
   
   Ответы:
 
-  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `user` возвращается полная информация о пользователях [`FullUserInfo`](#full-user-info)
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `user` возвращается полная информация о пользователях [`UserInfo`](#user-info)
 
 ## /api/v0/groups
 
@@ -80,6 +80,7 @@
 ## /api/v0/login
 
   * ### POST /api/v0/login
+  
   
 
 ## /api/v0/register
@@ -117,10 +118,17 @@
 * ## Short User Info
   * `id`=Integer
   * `username`=String
-* ## Full User Info
+* ## User Info
   * `id`=Integer
   * `username`=String
   * `email`=String
+* ## Login User Info
+  * `username`=String
+  * `password_hash`=String
+* ## Unregistered User Info
+  * `username`=String
+  * `email`=String
+  * `password_hash`=String
 * ## Register User Info
   * `username`=String
   * `email`=String
