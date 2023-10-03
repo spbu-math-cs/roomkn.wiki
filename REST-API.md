@@ -32,7 +32,7 @@
 
 * ### POST /api/v0/reserve
   Тело: 
-    В поле `reservation` объект [`Reservation`](#reservation)
+    В поле `reservation` объект [`UnregisteredReservation`](#unregistered-reservation)
 
   Ответ:
     * [`201 Created`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201): Коллизий небыло, резервация была зарегистрирована, возвращается [`Reservation`](#reservation)
@@ -105,6 +105,11 @@
   * `description`=String
 * ## Reservation
   * `id`=Integer
+  * `user_id`=Integer
+  * `from`=Instant
+  * `until`=Instant
+  * `room_id`=Integer
+* ## Unregistered Reservation
   * `user_id`=Integer
   * `from`=Instant
   * `until`=Instant
