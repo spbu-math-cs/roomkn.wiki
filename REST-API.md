@@ -81,7 +81,7 @@
 
 * ### POST /api/v0/login
   В теле:
-    Принимает [#LoginUserInfo](#login-user-info)
+    Принимает [LoginUserInfo](#login-user-info)
 
   Ответ:
     * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Пользователь залогинен, возвращаются куки файлы. (Есть еще csrf token)
@@ -91,7 +91,7 @@
 
 * ### POST /api/v0/register
   В теле:
-    Принимает [#UnregisteredUserInfo](#unregistered-user-info)
+    Принимает [UnregisteredUserInfo](#unregistered-user-info)
 
   Ответ:
     * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Пользователь создан, возвращаются куки файлы. (Есть еще csrf token)
