@@ -65,7 +65,7 @@
   Только в дебаг режиме
   
   Тело:
-    В поле `user` принмает [RegisterUserInfo](#register-user-info)
+    Принмает объект [RegisterUserInfo](#register-user-info)
   
   Ответы:
 
