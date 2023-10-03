@@ -13,17 +13,17 @@
 
   Ответы:
 
-  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `rooms` возвращается список укороченной инфы о комнатах  [`ShortRoomInfo`](#short-room-info)
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): возвращается список укороченной инфы о комнатах  [`ShortRoomInfo`](#short-room-info)
   
 
 * ### GET /api/v0/rooms/{room_id}
   Ответы:
-  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `room` полная информация о комнате [`FullRoomInfo`](#full-room-info)
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): возвращается полная информация о комнате [`RoomInfo`](#room-info)
   * [`404 Not Found`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): Если комнаты с таким `room_id` нет
 
 * ### GET /api/v0/rooms/{room_id}/reservations
   Ответы:
-  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `reservations` возварщается список резерваций для комнаты [`Reservation`](#reservation)
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): возварщается список резерваций для комнаты [`Reservation`](#reservation)
   * [`404 Not Found`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): Если комнаты с таким `room_id` нет
 
 
@@ -32,7 +32,7 @@
 
 * ### POST /api/v0/reserve
   Тело: 
-    В поле `reservation` объект [`UnregisteredReservation`](#unregistered-reservation)
+    Принимается объект [`UnregisteredReservation`](#unregistered-reservation)
 
   Ответ:
     * [`201 Created`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201): Коллизий небыло, резервация была зарегистрирована, возвращается [`Reservation`](#reservation)
@@ -52,13 +52,13 @@
 
   Ответы:
 
-  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `users` возвращается список укороченной инфы о пользователях  [`ShortUserInfo`](#short-user-info)
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): возвращается список укороченной инфы о пользователях  [`ShortUserInfo`](#short-user-info)
 
 
 * ### GET /api/v0/users/{user_id}
   Ответы:
 
-  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `user` возвращается полная информация о пользователях  [`UserInfo`](#user-info)
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): возвращается полная информация о пользователях  [`UserInfo`](#user-info)
   * [`404 Not Found`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): пользователь не найден
 
 * ### POST /api/v0/users
@@ -69,7 +69,7 @@
   
   Ответы:
 
-  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): в поле `user` возвращается полная информация о пользователях [`UserInfo`](#user-info)
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): возвращается полная информация о пользователях [`UserInfo`](#user-info)
 
 ## /api/v0/groups
 
@@ -81,7 +81,7 @@
 
 * ### POST /api/v0/login
   В теле:
-    Принимает в поле `user` [LoginUserInfo](#login-user-info)
+    Принимает объект [LoginUserInfo](#login-user-info)
 
   Ответ:
     * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Пользователь залогинен, возвращаются куки файлы. (Есть еще csrf token)
@@ -91,7 +91,7 @@
 
 * ### POST /api/v0/register
   В теле:
-    Принимает в поле `user` [UnregisteredUserInfo](#unregistered-user-info)
+    Принимает объект [UnregisteredUserInfo](#unregistered-user-info)
 
   Ответ:
     * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Пользователь создан, возвращаются куки файлы. (Есть еще csrf token)
@@ -111,7 +111,7 @@
 * ## Short Room Info
   * `id`=Integer
   * `name`=String
-* ## Full Room Info
+* ## Room Info
   * `id`=Integer
   * `name`=String
   * `description`=String
