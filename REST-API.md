@@ -79,13 +79,24 @@
 
 ## /api/v0/login
 
-  * ### POST /api/v0/login
-  
-  
+* ### POST /api/v0/login
+  В теле:
+    Принимает [#LoginUserInfo](#login-user-info)
+
+  Ответ:
+    * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Пользователь залогинен, возвращаются куки файлы. (Есть еще csrf token)
+    * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Пользователь не найден или не подошел пароль.
 
 ## /api/v0/register
 
-  * ### POST /api/v0/register
+* ### POST /api/v0/register
+  В теле:
+    Принимает [#UnregisteredUserInfo](#unregistered-user-info)
+
+  Ответ:
+    * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Пользователь создан, возвращаются куки файлы. (Есть еще csrf token)
+    * [`409 Conflict`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409): Пользователь уже создан(хотим уникальные `username` и `email`).
+
 
 ## /api/v0/account
 
@@ -129,6 +140,3 @@
   * `username`=String
   * `email`=String
   * `password_hash`=String
-* ## Register User Info
-  * `username`=String
-  * `email`=String
