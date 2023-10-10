@@ -135,8 +135,8 @@
   * `email`=String
 * ## Login User Info
   * `username`=String
-  * `password_hash`=String
+  * `password`=String
 * ## Unregistered User Info
   * `username`=String
   * `email`=String
-  * `password_hash`=String
+  * `password`=String
