@@ -87,6 +87,12 @@
     * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Пользователь залогинен, возвращаются куки файлы. (Есть еще csrf token)
     * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Пользователь не найден или не подошел пароль.
 
+* ### (session auth) GET /api/v0/auth/validate-token
+
+  Ответ:
+    * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Авторизационные куки есть, в теле возвращается json с единственным полем`id` -- id авторизованного пользователя
+    * [`401 Unauthorized`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): Авторизационные куки отсутствуют, просрочены или некорректны.
+
 ## /api/v0/register
 
 * ### POST /api/v0/register
