@@ -87,6 +87,8 @@
     * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Пользователь залогинен, возвращаются куки файлы. (Есть еще csrf token)
     * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Пользователь не найден или не подошел пароль.
 
+## /api/v0/auth/validate-token
+
 * ### (session auth) GET /api/v0/auth/validate-token
 
   Ответ:
