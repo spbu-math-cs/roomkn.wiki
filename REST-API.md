@@ -21,6 +21,33 @@
   * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): возвращается полная информация о комнате [`RoomInfo`](#room-info)
   * [`404 Not Found`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): Если комнаты с таким `room_id` нет
 
+* ### (session auth, permissions={"rooms.create"}) PUT /api/v0/rooms/create
+  Тело:
+    Принимается объект [`Unregistered Room Info`](#unregistered-room-info)
+  Ответ:
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): комната создана, в теле ответа возврщается JSON с единственным полем `id` -- id созданной комнаты
+  * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Запрос некорректен.
+  * [`401 Unauthorized`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): Авторизационные куки отсутствуют, просрочены или некорректны.
+  * [`403 Forbidden`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403): Пользователь авторизован, но у него нет необходимых разрешений.
+
+* ### (session auth, permissions={"rooms.edit"}) PUT /api/v0/rooms/{room_id}/edit
+  Тело:
+    Принимается объект [`Unregistered Room Info`](#unregistered-room-info)
+  Ответ:
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): данные комнаты обновлены
+  * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Запрос некорректен.
+  * [`401 Unauthorized`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): Авторизационные куки отсутствуют, просрочены или некорректны.
+  * [`403 Forbidden`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403): Пользователь авторизован, но у него нет необходимых разрешений.
+  * [`404 Not Found`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): Если комнаты с таким `room_id` нет
+
+* ### (session auth, permissions={"rooms.remove"}) DELETE /api/v0/rooms/{room_id}/remove
+  Ответ:
+  * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): комната удалена
+  * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Запрос некорректен.
+  * [`401 Unauthorized`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): Авторизационные куки отсутствуют, просрочены или некорректны.
+  * [`403 Forbidden`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403): Пользователь авторизован, но у него нет необходимых разрешений.
+  * [`404 Not Found`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): Если комнаты с таким `room_id` нет
+
 * ### GET /api/v0/rooms/{room_id}/reservations
   Ответы:
   * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): возварщается список резерваций для комнаты [`Reservation`](#reservation)
@@ -35,7 +62,7 @@
     Принимается объект [`UnregisteredReservation`](#unregistered-reservation)
 
   Ответ:
-    * [`201 Created`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201): Коллизий небыло, резервация была зарегистрирована, возвращается [`Reservation`](#reservation)
+    * [`201 Created`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201): Коллизий не было, резервация была зарегистрирована, возвращается [`Reservation`](#reservation)
     * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Резервация не валидна, в body будет просто сообщение ошибки
     * [`409 Conflict`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409): Когда случилась коллизия с текущими резервациями 
 
@@ -114,6 +141,13 @@
 
   * ### GET /api/v0/account/reservations
 
+  * ### (session auth) GET /api/v0/account/permissions
+    Ответ:
+      * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): возварщается список разрешений для аторизованного пользователя [id: String]
+      * [`401 Unauthorized`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): Авторизационные куки отсутствуют, просрочены или некорректны.
+
+
+
 # Data Structure
 
 * ## Short Room Info
@@ -121,6 +155,9 @@
   * `name`=String
 * ## Room Info
   * `id`=Integer
+  * `name`=String
+  * `description`=String
+* ## Unregistered Room Info
   * `name`=String
   * `description`=String
 * ## Reservation
