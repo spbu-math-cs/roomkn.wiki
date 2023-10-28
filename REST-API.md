@@ -114,6 +114,20 @@
     * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Пользователь залогинен, возвращаются куки файлы. (Есть еще csrf token)
     * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Пользователь не найден или не подошел пароль.
 
+* ### POST /api/v0/login
+  В теле:
+    Принимает объект [LoginUserInfo](#login-user-info)
+
+  Ответ:
+    * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Пользователь залогинен, возвращаются куки файлы. (Есть еще csrf token)
+    * [`400 Bad Request`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Пользователь не найден или не подошел пароль.
+
+* ### DELETE /api/v0/logout
+
+  Ответ:
+    * [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Текущий токен инвалидирован, куки удалены.
+    * [`401 Unauthorized`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): Авторизационные куки отсутствуют, просрочены или некорректны. 
+
 ## /api/v0/auth/validate-token
 
 * ### (session auth) GET /api/v0/auth/validate-token
