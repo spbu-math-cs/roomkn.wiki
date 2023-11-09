@@ -16,8 +16,8 @@
 
 ### Deploy
 
-- Host
-- Port
+- CALC_HOST
+- CALC_PORT
 
 ### Admin
 
