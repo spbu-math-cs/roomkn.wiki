@@ -13,6 +13,8 @@
 
 - PEPPER
 - JWT_SECRET
+- JWT_ISSUER
+- JWT_AUDIENCE
 
 ### Deploy
 
